@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Medical AI Chatbot — Swasthya Mitra public health assistant for disease awareness, real-time citizen triage, and Government of Odisha health schemes." />
+  <title>Medical AI Chatbot | Swasthya Mitra • Government of Odisha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#chat-input">Skip to health inquiry input</a>
+
+  <!-- Ambient Holographic Background Layer -->
+  <div class="hud-bg" aria-hidden="true">
+    <div class="hud-bg__grid"></div>
+    <div class="hud-bg__glow hud-bg__glow--left"></div>
+    <div class="hud-bg__glow hud-bg__glow--right"></div>
+  </div>
+
+  <!-- Top Government Telemetry Ribbon -->
+  <div class="gov-ribbon" role="banner">
+    <div class="gov-ribbon__inner">
+      <div class="gov-ribbon__left">
+        <span class="gov-ribbon__dot" aria-hidden="true"></span>
+        <span data-i18n="ribbonTitle">Government of Odisha • Department of Health &amp; Family Welfare Initiative</span>
+      </div>
+      <div class="gov-ribbon__right">
+        <a href="tel:104" class="helpline-pill helpline-pill--info" title="State Health Helpline 104">
+          <span aria-hidden="true">☎</span>
+          <span data-i18n="helpline104">104 Health Helpline</span>
+        </a>
+        <a href="tel:108" class="helpline-pill helpline-pill--urgent" title="Emergency Ambulance 108">
+          <span aria-hidden="true">✚</span>
+          <span data-i18n="helpline108">108 Ambulance</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Holographic HUD Frame -->
+  <div class="app-shell">
+    <!-- Corner HUD Brackets -->
+    <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+    <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+    <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+    <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+    <!-- HUD Header -->
+    <header class="app-header">
+      <div class="app-header__brand">
+        <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open Medical AI Hub" aria-expanded="false" aria-controls="sidebar-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+            <rect x="1" y="1" width="46" height="46" rx="12" fill="rgba(14, 165, 233, 0.12)" stroke="#38BDF8" stroke-width="1.5" />
+            <circle cx="24" cy="24" r="15" stroke="#67E8F9" stroke-width="1.2" stroke-dasharray="3 3" />
+            <path d="M24 14V34M14 24H34" stroke="#E0F2FE" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="24" cy="24" r="3.5" fill="#FBBF24" />
+          </svg>
+        </div>
+
+        <div class="brand-copy">
+          <div class="brand-copy__title-row">
+            <span class="hud-tag">MEDICAL AI CHATBOT</span>
+            <h1 data-i18n="appTitle">Swasthya Mitra</h1>
+            <span class="status-badge">
+              <span class="status-badge__pulse" aria-hidden="true"></span>
+              <span data-i18n="liveStatus">24×7 Real-Time Desk</span>
+            </span>
+          </div>
+          <p class="brand-copy__subtitle" data-i18n="appSubtitle">AI Public Health Assistant • Disease Awareness &amp; Citizen Guidance</p>
+        </div>
+      </div>
+
+      <div class="app-header__controls">
+        <div class="a11y-group" role="group" aria-label="Text size controls">
+          <button id="font-dec" class="chip-btn" type="button" title="Decrease text size" aria-label="Decrease text size">A-</button>
+          <button id="font-inc" class="chip-btn" type="button" title="Increase text size" aria-label="Increase text size">A+</button>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <button class="lang-btn is-active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="or">ଓଡ଼ିଆ</button>
+          <button class="lang-btn" type="button" data-lang="hi">हिंदी</button>
+        </div>
+
+        <button id="clear-chat-btn" class="ghost-btn" type="button" title="Start a new inquiry session">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"></path>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+          </svg>
+          <span class="hide-sm" data-i18n="newChat">New Chat</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Grid -->
+    <div class="workspace">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Left Holographic Neural & Awareness Panel -->
+      <aside id="sidebar-drawer" class="sidebar" aria-label="Medical AI Core and Public Health Modules">
+        <div class="sidebar__header mobile-only">
+          <h2 data-i18n="sidebarTitle">Public Health Hub</h2>
+          <button id="close-sidebar" class="icon-btn" type="button" aria-label="Close sidebar">✕</button>
+        </div>
+
+        <!-- Holographic Neural Brain + Medical Icons Visual (Reference Inspired) -->
+        <section class="holo-core" aria-label="Medical AI Neural Core">
+          <div class="holo-core__top">
+            <span class="holo-core__label">NEURAL HEALTH CORE</span>
+            <span class="holo-core__signal" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+          </div>
+
+          <div class="holo-core__stage">
+            <svg class="holo-brain-svg" viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Holographic neural brain and medical diagnostics network">
+              <defs>
+                <radialGradient id="brainGlow" cx="50%" cy="48%" r="50%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="wireStroke" x1="60" y1="25" x2="260" y2="165" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A5F3FC" />
+                  <stop offset="50%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#0284C7" />
+                </linearGradient>
+              </defs>
+
+              <!-- Ambient Glow -->
+              <ellipse cx="160" cy="95" rx="110" ry="72" fill="url(#brainGlow)" />
+
+              <!-- Synapse Connection Lines -->
+              <g stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1">
+                <line x1="160" y1="90" x2="46" y2="42" />
+                <line x1="160" y1="90" x2="274" y2="42" />
+                <line x1="160" y1="90" x2="42" y2="132" />
+                <line x1="160" y1="90" x2="278" y2="132" />
+                <line x1="115" y1="68" x2="160" y2="48" />
+                <line x1="160" y1="48" x2="206" y2="68" />
+                <line x1="115" y1="104" x2="162" y2="122" />
+                <line x1="206" y1="104" x2="162" y2="122" />
+              </g>
+
+              <!-- Brain Outer Wireframe Silhouette -->
+              <path d="M160 40C140 36 122 42 110 55C96 60 88 76 92 92C89 107 98 123 116 127C126 135 140 137 154 134C158 147 166 155 178 156C191 157 201 148 202 135C219 131 232 116 230 98C236 82 227 63 211 56C199 42 180 37 160 40Z" fill="rgba(56, 189, 248, 0.12)" stroke="url(#wireStroke)" stroke-width="2" />
+              <!-- Inner Neural Sulci Mesh -->
+              <path d="M160 41V134M123 58C134 68 134 83 122 93M196 58C184 70 186 85 198 96M105 84C122 82 134 90 140 105M215 84C198 83 185 91 178 108M136 116C150 110 170 110 184 116" stroke="#7DD3FC" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" />
+
+              <!-- Glowing Amber Neural Nodes -->
+              <g fill="#FBBF24">
+                <circle cx="160" cy="48" r="2.6" />
+                <circle cx="115" cy="68" r="2.4" />
+                <circle cx="206" cy="68" r="2.4" />
+                <circle cx="138" cy="88" r="3" />
+                <circle cx="182" cy="88" r="3" />
+                <circle cx="115" cy="104" r="2.2" />
+                <circle cx="206" cy="104" r="2.2" />
+                <circle cx="162" cy="122" r="2.6" />
+                <circle cx="80" cy="56" r="1.8" />
+                <circle cx="242" cy="58" r="1.8" />
+                <circle cx="84" cy="116" r="1.8" />
+                <circle cx="240" cy="118" r="1.8" />
+              </g>
+
+              <!-- Floating HUD Medical Icon Badges -->
+              <!-- Top-Left Medical Cross -->
+              <g transform="translate(26,22)">
+                <rect width="34" height="34" rx="9" fill="rgba(15, 38, 62, 0.85)" stroke="#67E8F9" stroke-opacity="0.7" />
+                <path d="M17 10V24M10 17H24" stroke="#E0F2FE" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Top-Right Heart Pulse -->
+              <g transform="translate(260,22)">
+                <rect width="34" height="34" rx="9" fill="rgba(15, 38, 62, 0.85)" stroke="#67E8F9" stroke-opacity="0.7" />
+                <path d="M17 25C17 25 9.5 20.2 9.5 14.6C9.5 12 11.5 10 14 10C15.5 10 16.6 10.7 17 11.6C17.4 10.7 18.5 10 20 10C22.5 10 24.5 12 24.5 14.6C24.5 20.2 17 25 17 25Z" stroke="#67E8F9" stroke-width="1.6" />
+                <path d="M11.5 16H14.5L16 13.5L18 18.5L19.5 16H22.5" stroke="#FBBF24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Bottom-Left Stethoscope / ECG -->
+              <g transform="translate(24,116)">
+                <rect width="34" height="34" rx="9" fill="rgba(15, 38, 62, 0.85)" stroke="#67E8F9" stroke-opacity="0.7" />
+                <path d="M8 18H13L15.5 12L18.5 23L21 16H26" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Bottom-Right Shield / Plus -->
+              <g transform="translate(262,116)">
+                <rect width="34" height="34" rx="9" fill="rgba(15, 38, 62, 0.85)" stroke="#67E8F9" stroke-opacity="0.7" />
+                <path d="M17 8L24 11.5V17.5C24 22 20.8 25.2 17 26.5C13.2 25.2 10 22 10 17.5V11.5L17 8Z" stroke="#67E8F9" stroke-width="1.6" />
+                <path d="M17 13.5V20.5M13.5 17H20.5" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Bottom ECG Baseline -->
+              <path d="M68 173H125L135 162L144 182L153 158L162 179L170 173H252" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- Active Seasonal Advisory -->
+        <section class="advisory-card" aria-labelledby="advisory-heading">
+          <div class="advisory-card__badge" data-i18n="advisoryBadge">Odisha Health Advisory</div>
+          <h2 id="advisory-heading" data-i18n="advisoryTitle">Vector &amp; Monsoon Vigilance</h2>
+          <p data-i18n="advisoryText">Prevent Dengue &amp; Malaria: empty stagnant water weekly, use LLIN bed nets, and test early for fever at your nearest PHC/CHC.</p>
+          <button class="advisory-card__action" type="button" data-prompt="What are the symptoms and prevention steps for Dengue and Malaria?">
+            <span data-i18n="advisoryAction">Check Prevention Steps →</span>
+          </button>
+        </section>
+
+        <!-- Disease Awareness Topics -->
+        <section class="sidebar-section" aria-labelledby="topics-heading">
+          <h3 id="topics-heading" class="sidebar-section__title" data-i18n="topicsHeading">Disease Awareness</h3>
+          <div class="topic-list" id="topic-list">
+            <button class="topic-item" type="button" data-prompt="Tell me about Dengue and Malaria symptoms, testing, and prevention.">
+              <span class="topic-item__icon" aria-hidden="true">🦟</span>
+              <span class="topic-item__text">
+                <strong data-i18n="topicVector">Dengue &amp; Malaria</strong>
+                <small data-i18n="topicVectorSub">Vector-borne fever care</small>
+              </span>
+            </button>
+            <button class="topic-item" type="button" data-prompt="How do I treat diarrhea and make ORS safely at home?">
+              <span class="topic-item__icon" aria-hidden="true">💧</span>
+              <span class="topic-item__text">
+                <strong data-i18n="topicWater">Diarrhea &amp; ORS</strong>
+                <small data-i18n="topicWaterSub">Safe water &amp; hydration</small>
+              </span>
+            </button>
+            <button class="topic-item" type="button" data-prompt="What is the child immunization and vaccination schedule under Mission Indradhanush?">
+              <span class="topic-item__icon" aria-hidden="true">💉</span>
+              <span class="topic-item__text">
+                <strong data-i18n="topicVaccine">Immunization Schedule</strong>
+                <small data-i18n="topicVaccineSub">Child &amp; maternal vaccines</small>
+              </span>
+            </button>
+            <button class="topic-item" type="button" data-prompt="What are the symptoms of Tuberculosis (TB) and free DOTS treatment?">
+              <span class="topic-item__icon" aria-hidden="true">🫁</span>
+              <span class="topic-item__text">
+                <strong data-i18n="topicResp">TB &amp; Respiratory Care</strong>
+                <small data-i18n="topicRespSub">Free screening &amp; DOTS</small>
+              </span>
+            </button>
+            <button class="topic-item" type="button" data-prompt="How to prevent heatstroke and sunstroke during Odisha summers?">
+              <span class="topic-item__icon" aria-hidden="true">☀️</span>
+              <span class="topic-item__text">
+                <strong data-i18n="topicHeat">Heatwave Safety</strong>
+                <small data-i18n="topicHeatSub">Sunstroke first-aid</small>
+              </span>
+            </button>
+            <button class="topic-item" type="button" data-prompt="Explain Odisha health schemes like BSKY, Niramaya, Nidan, and Mamata Yojana.">
+              <span class="topic-item__icon" aria-hidden="true">🏥</span>
+              <span class="topic-item__text">
+                <strong data-i18n="topicSchemes">Odisha Health Schemes</strong>
+                <small data-i18n="topicSchemesSub">BSKY, Niramaya, Mamata</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- System Telemetry Pod -->
+        <section class="sidebar-section telemetry-box" aria-labelledby="engine-heading">
+          <h3 id="engine-heading" class="sidebar-section__title" data-i18n="engineHeading">System Status</h3>
+          <div class="telemetry-grid">
+            <div class="telemetry-item">
+              <span class="telemetry-item__label" data-i18n="metricLatency">Response</span>
+              <strong id="metric-latency" class="telemetry-item__value">&lt; 25 ms</strong>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item__label" data-i18n="metricTopics">Indexed Intents</span>
+              <strong id="metric-topics" class="telemetry-item__value">9</strong>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item__label" data-i18n="metricMode">Engine</span>
+              <strong id="metric-mode" class="telemetry-item__value">Real-Time</strong>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Holographic Chat Interface -->
+      <main class="chat-panel" aria-label="Medical AI Chatbot Conversation">
+        <!-- Emergency Banner -->
+        <div id="emergency-banner" class="emergency-banner" role="alert" hidden>
+          <div class="emergency-banner__content">
+            <strong>⚠ Urgent Medical Attention Recommended:</strong>
+            <span id="emergency-banner-text">If experiencing severe symptoms, call 108 Ambulance or 104 Health Helpline immediately, or visit the nearest CHC / District Hospital.</span>
+          </div>
+          <div class="emergency-banner__actions">
+            <a href="tel:108" class="emergency-call-btn">Call 108</a>
+            <button id="dismiss-emergency" type="button" class="emergency-close-btn" aria-label="Dismiss alert">✕</button>
+          </div>
+        </div>
+
+        <!-- Scrollable Hologram Thread -->
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+        <!-- Quick Prompts Strip -->
+        <div class="quick-bar" aria-label="Quick health questions">
+          <div class="quick-bar__scroll" id="quick-prompts"></div>
+        </div>
+
+        <!-- Holographic Touchpad Composer -->
+        <form id="chat-form" class="composer" novalidate>
+          <div class="composer__box">
+            <button id="voice-btn" class="composer__icon-btn" type="button" title="Voice inquiry" aria-label="Speak your health question">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+            </button>
+
+            <textarea
+              id="chat-input"
+              class="composer__input"
+              rows="1"
+              maxlength="500"
+              placeholder="Ask about fever, cough, dengue, ORS, vaccination, or Odisha health schemes..."
+              aria-label="Ask a public health question"
+            ></textarea>
+
+            <button id="send-btn" class="composer__send-btn" type="submit" aria-label="Send health inquiry">
+              <span class="hide-sm" data-i18n="sendBtn">Ask AI</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+
+          <p class="composer__disclaimer" data-i18n="disclaimer">
+            Public health awareness tool only — not a substitute for a doctor's diagnosis. For emergencies, dial <strong>108</strong> or <strong>104</strong>.
+          </p>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/knowledge-base.js"></script>
+  <script src="js/chatbot-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
